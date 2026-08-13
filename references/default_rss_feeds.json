@@ -1,0 +1,71 @@
+{
+  "notes": "RSS sources verified by web search/open. Use for candidate discovery only; AI still screens and writes.",
+  "feeds": [
+    {
+      "name": "国家统计局-最新发布",
+      "url": "https://www.stats.gov.cn/sj/zxfb/rss.xml",
+      "sections": ["服务业/消费", "就业", "货币金融/投资"],
+      "source_type": "official_rss"
+    },
+    {
+      "name": "国家统计局-数据解读",
+      "url": "https://www.stats.gov.cn/sj/sjjd/rss.xml",
+      "sections": ["服务业/消费", "就业", "货币金融/投资"],
+      "source_type": "official_rss"
+    },
+    {
+      "name": "中新网-即时新闻",
+      "url": "https://www.chinanews.com.cn/rss/scroll-news.xml",
+      "sections": ["科技创新", "医疗卫生", "数字经济", "服务业/消费", "就业", "外资外贸"],
+      "source_type": "media_rss"
+    },
+    {
+      "name": "中新网-财经新闻",
+      "url": "https://www.chinanews.com.cn/rss/finance.xml",
+      "sections": ["数字经济", "服务业/消费", "货币金融/投资", "外资外贸"],
+      "source_type": "media_rss"
+    },
+    {
+      "name": "中新网-健康",
+      "url": "https://www.chinanews.com.cn/rss/jk.xml",
+      "sections": ["医疗卫生"],
+      "source_type": "media_rss"
+    },
+    {
+      "name": "36氪-综合资讯",
+      "url": "https://36kr.com/feed",
+      "sections": ["科技创新", "数字经济", "医疗卫生", "货币金融/投资"],
+      "source_type": "media_rss"
+    },
+    {
+      "name": "36氪-快讯",
+      "url": "https://36kr.com/feed-newsflash",
+      "sections": ["科技创新", "数字经济", "医疗卫生", "货币金融/投资"],
+      "source_type": "media_rss"
+    },
+    {
+      "name": "人民网-要闻快讯",
+      "url": "http://www.people.com.cn/rss/ywkx.xml",
+      "sections": ["科技创新", "医疗卫生", "数字经济", "服务业/消费", "就业", "货币金融/投资", "外资外贸"],
+      "source_type": "media_rss_legacy"
+    },
+    {
+      "name": "人民网-财经",
+      "url": "http://www.people.com.cn/rss/finance.xml",
+      "sections": ["服务业/消费", "货币金融/投资", "外资外贸"],
+      "source_type": "media_rss_legacy"
+    },
+    {
+      "name": "人民网-科技",
+      "url": "http://www.people.com.cn/rss/scitech.xml",
+      "sections": ["科技创新", "数字经济"],
+      "source_type": "media_rss_legacy"
+    },
+    {
+      "name": "人民网-健康",
+      "url": "http://www.people.com.cn/rss/health.xml",
+      "sections": ["医疗卫生"],
+      "source_type": "media_rss_legacy"
+    }
+  ]
+}

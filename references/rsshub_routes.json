@@ -1,0 +1,1106 @@
+{
+  "notes": "RSSHub routes used only for broad candidate discovery. Prefer original article/report URLs in the final brief. RSSHub public instances can be unstable; treat failures as non-blocking.",
+  "default_instance": "https://rsshub.app",
+  "fallback_instances": [
+    "https://rsshub.liumingye.cn",
+    "https://rsshub.chn.moe",
+    "https://rsshub.rssforever.com",
+    "https://hub.slarker.me",
+    "https://rsshub.rss.tips"
+  ],
+  "routes": [
+    {
+      "name": "第一财经-最新",
+      "route": "/yicai/latest",
+      "sections": [
+        "数字经济",
+        "服务业/消费",
+        "货币金融/投资",
+        "外资外贸"
+      ],
+      "source_type": "rsshub_media",
+      "priority": "high",
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/traditional-media#%E7%AC%AC%E4%B8%80%E8%B4%A2%E7%BB%8F"
+    },
+    {
+      "name": "第一财经-科技",
+      "route": "/yicai/news/kechuang",
+      "sections": [
+        "科技创新",
+        "数字经济"
+      ],
+      "source_type": "rsshub_media",
+      "priority": "high",
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/traditional-media#%E7%AC%AC%E4%B8%80%E8%B4%A2%E7%BB%8F"
+    },
+    {
+      "name": "第一财经-金融",
+      "route": "/yicai/news/jinrong",
+      "sections": [
+        "货币金融/投资",
+        "外资外贸"
+      ],
+      "source_type": "rsshub_media",
+      "priority": "high",
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/traditional-media#%E7%AC%AC%E4%B8%80%E8%B4%A2%E7%BB%8F"
+    },
+    {
+      "name": "第一财经-消费数知",
+      "route": "/yicai/news/xfsz",
+      "sections": [
+        "数字经济",
+        "服务业/消费"
+      ],
+      "source_type": "rsshub_media",
+      "priority": "medium",
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/traditional-media#%E7%AC%AC%E4%B8%80%E8%B4%A2%E7%BB%8F"
+    },
+    {
+      "name": "财联社-深度头条",
+      "route": "/cls/depth/1000",
+      "sections": [
+        "科技创新",
+        "数字经济",
+        "货币金融/投资",
+        "外资外贸"
+      ],
+      "source_type": "rsshub_media",
+      "priority": "high",
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/finance#%E8%B4%A2%E8%81%94%E7%A4%BE"
+    },
+    {
+      "name": "财联社-金融深度",
+      "route": "/cls/depth/1032",
+      "sections": [
+        "货币金融/投资"
+      ],
+      "source_type": "rsshub_media",
+      "priority": "high",
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/finance#%E8%B4%A2%E8%81%94%E7%A4%BE"
+    },
+    {
+      "name": "财联社-汽车深度",
+      "route": "/cls/depth/1119",
+      "sections": [
+        "科技创新",
+        "服务业/消费",
+        "投资"
+      ],
+      "source_type": "rsshub_media",
+      "priority": "medium",
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/finance#%E8%B4%A2%E8%81%94%E7%A4%BE"
+    },
+    {
+      "name": "财联社-科创深度",
+      "route": "/cls/depth/1111",
+      "sections": [
+        "科技创新",
+        "数字经济",
+        "投资"
+      ],
+      "source_type": "rsshub_media",
+      "priority": "high",
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/finance#%E8%B4%A2%E8%81%94%E7%A4%BE"
+    },
+    {
+      "name": "财新-一线新闻",
+      "route": "/caixin/k",
+      "sections": [
+        "科技创新",
+        "医疗卫生",
+        "数字经济",
+        "服务业/消费",
+        "就业",
+        "货币金融/投资",
+        "外资外贸"
+      ],
+      "source_type": "rsshub_media_paywall_update",
+      "priority": "medium",
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/traditional-media#%E8%B4%A2%E6%96%B0%E4%B8%80%E7%BA%BF"
+    },
+    {
+      "name": "财新-数据通",
+      "route": "/caixin/database",
+      "sections": [
+        "数字经济",
+        "服务业/消费",
+        "货币金融/投资",
+        "外资外贸"
+      ],
+      "source_type": "rsshub_media_paywall_update",
+      "priority": "medium",
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/traditional-media#%E8%B4%A2%E6%96%B0%E6%95%B0%E6%8D%AE%E9%80%9A"
+    },
+    {
+      "name": "健康界-新闻",
+      "route": "/cn-healthcare/index",
+      "sections": [
+        "医疗卫生"
+      ],
+      "source_type": "rsshub_industry_media",
+      "priority": "high",
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/new-media"
+    },
+    {
+      "name": "国家金融与发展实验室-研究",
+      "route": "/nifd/research/3333d2af-91d6-429b-be83-28b92f31b6d7",
+      "sections": [
+        "货币金融/投资",
+        "就业",
+        "外资外贸"
+      ],
+      "source_type": "rsshub_thinktank",
+      "priority": "high",
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/finance#%E5%9B%BD%E5%AE%B6%E9%87%91%E8%9E%8D%E4%B8%8E%E5%8F%91%E5%B1%95%E5%AE%9E%E9%AA%8C%E5%AE%A4"
+    },
+    {
+      "name": "麦肯锡中国-全部洞见",
+      "route": "/mckinsey/cn/25",
+      "sections": [
+        "科技创新",
+        "医疗卫生",
+        "数字经济",
+        "服务业/消费",
+        "就业",
+        "货币金融/投资",
+        "外资外贸"
+      ],
+      "source_type": "rsshub_consulting",
+      "priority": "medium",
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/finance#%E9%BA%A6%E8%82%AF%E9%94%A1"
+    },
+    {
+      "name": "麦肯锡中国-数字化",
+      "route": "/mckinsey/cn/7",
+      "sections": [
+        "科技创新",
+        "数字经济"
+      ],
+      "source_type": "rsshub_consulting",
+      "priority": "medium",
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/finance#%E9%BA%A6%E8%82%AF%E9%94%A1"
+    },
+    {
+      "name": "麦肯锡中国-医药",
+      "route": "/mckinsey/cn/5",
+      "sections": [
+        "医疗卫生"
+      ],
+      "source_type": "rsshub_consulting",
+      "priority": "medium",
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/finance#%E9%BA%A6%E8%82%AF%E9%94%A1"
+    },
+    {
+      "name": "DeepSeek-新闻",
+      "route": "/deepseek/news",
+      "sections": [
+        "科技创新",
+        "数字经济"
+      ],
+      "source_type": "rsshub_company",
+      "priority": "medium",
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/programming#deepseek"
+    },
+    {
+      "name": "HuggingFace-博客",
+      "route": "/huggingface/blog",
+      "sections": [
+        "科技创新",
+        "数字经济"
+      ],
+      "source_type": "rsshub_ai_global",
+      "priority": "medium",
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/programming#huggingface"
+    },
+    {
+      "name": "HuggingFace-每日论文",
+      "route": "/huggingface/daily-papers/date",
+      "sections": [
+        "科技创新"
+      ],
+      "source_type": "rsshub_research",
+      "priority": "low",
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/programming#huggingface"
+    },
+    {
+      "name": "ModelScope-社区",
+      "route": "/modelscope/community",
+      "sections": [
+        "科技创新",
+        "数字经济"
+      ],
+      "source_type": "rsshub_ai_china",
+      "priority": "medium",
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/programming#modelscope-%E9%AD%94%E6%90%AD%E7%A4%BE%E5%8C%BA"
+    },
+    {
+      "name": "中国科技网-科技日报",
+      "route": "/stdaily/digitalpaper",
+      "sections": [
+        "科技创新",
+        "医疗卫生",
+        "数字经济"
+      ],
+      "source_type": "rsshub_media_official_like",
+      "priority": "low",
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/traditional-media#%E4%B8%AD%E5%9B%BD%E7%A7%91%E6%8A%80%E7%BD%91"
+    },
+    {
+      "name": "中国经济网-地方经济",
+      "route": "/ce/district/roll",
+      "sections": [
+        "服务业/消费",
+        "就业",
+        "外资外贸"
+      ],
+      "source_type": "rsshub_media_official_like",
+      "priority": "low",
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/traditional-media#%E4%B8%AD%E5%9B%BD%E7%BB%8F%E6%B5%8E%E7%BD%91"
+    },
+    {
+      "name": "中国新闻周刊-经济",
+      "route": "/inewsweek/finance",
+      "sections": [
+        "数字经济",
+        "服务业/消费",
+        "货币金融/投资",
+        "外资外贸"
+      ],
+      "source_type": "rsshub_media",
+      "priority": "medium",
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/traditional-media#%E4%B8%AD%E5%9B%BD%E6%96%B0%E9%97%BB%E5%91%A8%E5%88%8A"
+    },
+    {
+      "name": "FT???-????",
+      "route": "/ft/chinese/hotstoryby7day",
+      "sections": [
+        "????",
+        "???/??",
+        "????/??",
+        "????"
+      ],
+      "fields": [
+        "macro_finance_trade",
+        "consumption_services"
+      ],
+      "source_type": "rsshub_global_media_cn",
+      "priority": "medium",
+      "tiers": [
+        "global_reference",
+        "sector_expansion"
+      ],
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/traditional-media"
+    },
+    {
+      "name": "FT???-??",
+      "route": "/ft/chinese/news",
+      "sections": [
+        "????",
+        "???/??",
+        "????/??",
+        "????"
+      ],
+      "fields": [
+        "macro_finance_trade"
+      ],
+      "source_type": "rsshub_global_media_cn",
+      "priority": "medium",
+      "tiers": [
+        "global_reference",
+        "sector_expansion"
+      ],
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/traditional-media"
+    },
+    {
+      "name": "????-??",
+      "route": "/caixinglobal/latest",
+      "sections": [
+        "????",
+        "????/??",
+        "????"
+      ],
+      "fields": [
+        "macro_finance_trade"
+      ],
+      "source_type": "rsshub_global_media",
+      "priority": "medium",
+      "tiers": [
+        "global_reference",
+        "sector_expansion"
+      ],
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/traditional-media"
+    },
+    {
+      "name": "Reuters-??",
+      "route": "/reuters/world/china",
+      "sections": [
+        "????",
+        "????",
+        "????",
+        "??",
+        "????/??",
+        "????"
+      ],
+      "fields": [
+        "technology_ai",
+        "healthcare",
+        "macro_finance_trade"
+      ],
+      "source_type": "rsshub_global_media",
+      "priority": "high",
+      "tiers": [
+        "core_daily",
+        "global_reference"
+      ],
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/traditional-media"
+    },
+    {
+      "name": "Reuters-??",
+      "route": "/reuters/technology",
+      "sections": [
+        "????",
+        "????"
+      ],
+      "fields": [
+        "technology_ai"
+      ],
+      "source_type": "rsshub_global_media",
+      "priority": "high",
+      "tiers": [
+        "core_daily",
+        "global_reference"
+      ],
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/traditional-media"
+    },
+    {
+      "name": "Reuters-??",
+      "route": "/reuters/business/finance",
+      "sections": [
+        "????/??",
+        "????"
+      ],
+      "fields": [
+        "macro_finance_trade"
+      ],
+      "source_type": "rsshub_global_media",
+      "priority": "high",
+      "tiers": [
+        "core_daily",
+        "global_reference"
+      ],
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/traditional-media"
+    },
+    {
+      "name": "Reuters-????",
+      "route": "/reuters/business/healthcare-pharmaceuticals",
+      "sections": [
+        "????"
+      ],
+      "fields": [
+        "healthcare"
+      ],
+      "source_type": "rsshub_global_media",
+      "priority": "medium",
+      "tiers": [
+        "global_reference",
+        "sector_expansion"
+      ],
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/traditional-media"
+    },
+    {
+      "name": "Reuters-????",
+      "route": "/reuters/business/retail-consumer",
+      "sections": [
+        "???/??"
+      ],
+      "fields": [
+        "consumption_services"
+      ],
+      "source_type": "rsshub_global_media",
+      "priority": "medium",
+      "tiers": [
+        "global_reference",
+        "sector_expansion"
+      ],
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/traditional-media"
+    },
+    {
+      "name": "AP-??",
+      "route": "/apnews/topics/business",
+      "sections": [
+        "????",
+        "???/??",
+        "??",
+        "????/??",
+        "????"
+      ],
+      "fields": [
+        "macro_finance_trade",
+        "consumption_services"
+      ],
+      "source_type": "rsshub_global_media",
+      "priority": "medium",
+      "tiers": [
+        "global_reference",
+        "sector_expansion"
+      ],
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/traditional-media"
+    },
+    {
+      "name": "AP-??",
+      "route": "/apnews/topics/technology",
+      "sections": [
+        "????",
+        "????"
+      ],
+      "fields": [
+        "technology_ai"
+      ],
+      "source_type": "rsshub_global_media",
+      "priority": "medium",
+      "tiers": [
+        "global_reference",
+        "sector_expansion"
+      ],
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/traditional-media"
+    },
+    {
+      "name": "CNBC-Top News",
+      "route": "/cnbc/rss",
+      "sections": [
+        "????",
+        "????/??",
+        "????"
+      ],
+      "fields": [
+        "macro_finance_trade"
+      ],
+      "source_type": "rsshub_global_media",
+      "priority": "low",
+      "tiers": [
+        "global_reference",
+        "topic_backfill"
+      ],
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/traditional-media"
+    },
+    {
+      "name": "???-??",
+      "route": "/cls/telegraph",
+      "sections": [
+        "????",
+        "????",
+        "????",
+        "???/??",
+        "??",
+        "????/??",
+        "????"
+      ],
+      "fields": [
+        "technology_ai",
+        "healthcare",
+        "macro_finance_trade",
+        "consumption_services"
+      ],
+      "source_type": "rsshub_media_fast",
+      "priority": "medium",
+      "tiers": [
+        "sector_expansion",
+        "topic_backfill"
+      ],
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/finance"
+    },
+    {
+      "name": "???-????",
+      "route": "/cls/telegraph/explain",
+      "sections": [
+        "????",
+        "????",
+        "????/??",
+        "????"
+      ],
+      "fields": [
+        "technology_ai",
+        "macro_finance_trade"
+      ],
+      "source_type": "rsshub_media_viewpoint",
+      "priority": "high",
+      "tiers": [
+        "core_daily",
+        "sector_expansion"
+      ],
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/finance"
+    },
+    {
+      "name": "???-??",
+      "route": "/cls/hot",
+      "sections": [
+        "????",
+        "????",
+        "????",
+        "???/??",
+        "????/??",
+        "????"
+      ],
+      "fields": [
+        "technology_ai",
+        "healthcare",
+        "macro_finance_trade",
+        "consumption_services"
+      ],
+      "source_type": "rsshub_media_fast",
+      "priority": "medium",
+      "tiers": [
+        "sector_expansion"
+      ],
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/finance"
+    },
+    {
+      "name": "??????-??",
+      "route": "/nbd",
+      "sections": [
+        "????",
+        "???/??",
+        "??",
+        "????/??",
+        "????"
+      ],
+      "fields": [
+        "macro_finance_trade",
+        "consumption_services"
+      ],
+      "source_type": "rsshub_media",
+      "priority": "high",
+      "tiers": [
+        "core_daily",
+        "sector_expansion"
+      ],
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/finance"
+    },
+    {
+      "name": "??????-??",
+      "route": "/nbd/daily",
+      "sections": [
+        "????",
+        "???/??",
+        "??",
+        "????/??",
+        "????"
+      ],
+      "fields": [
+        "macro_finance_trade",
+        "consumption_services"
+      ],
+      "source_type": "rsshub_media",
+      "priority": "medium",
+      "tiers": [
+        "sector_expansion"
+      ],
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/finance"
+    },
+    {
+      "name": "???-??",
+      "route": "/caijing/roll",
+      "sections": [
+        "????",
+        "???/??",
+        "??",
+        "????/??",
+        "????"
+      ],
+      "fields": [
+        "macro_finance_trade",
+        "consumption_services"
+      ],
+      "source_type": "rsshub_media",
+      "priority": "medium",
+      "tiers": [
+        "sector_expansion"
+      ],
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/finance"
+    },
+    {
+      "name": "????-??????",
+      "route": "/eastmoney/search/????",
+      "sections": [
+        "????",
+        "????",
+        "??"
+      ],
+      "fields": [
+        "technology_ai",
+        "macro_finance_trade"
+      ],
+      "source_type": "rsshub_search",
+      "priority": "medium",
+      "tiers": [
+        "topic_backfill"
+      ],
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/finance"
+    },
+    {
+      "name": "????-?????",
+      "route": "/eastmoney/search/???",
+      "sections": [
+        "????",
+        "??"
+      ],
+      "fields": [
+        "technology_ai",
+        "macro_finance_trade"
+      ],
+      "source_type": "rsshub_search",
+      "priority": "medium",
+      "tiers": [
+        "topic_backfill"
+      ],
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/finance"
+    },
+    {
+      "name": "????-????",
+      "route": "/eastmoney/search/??",
+      "sections": [
+        "????",
+        "??"
+      ],
+      "fields": [
+        "macro_finance_trade"
+      ],
+      "source_type": "rsshub_search",
+      "priority": "medium",
+      "tiers": [
+        "topic_backfill"
+      ],
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/finance"
+    },
+    {
+      "name": "????-??",
+      "route": "/stcn/kuaixun",
+      "sections": [
+        "????",
+        "????",
+        "????",
+        "???/??",
+        "??",
+        "????/??",
+        "????"
+      ],
+      "fields": [
+        "technology_ai",
+        "healthcare",
+        "macro_finance_trade",
+        "consumption_services"
+      ],
+      "source_type": "rsshub_media",
+      "priority": "high",
+      "tiers": [
+        "core_daily",
+        "sector_expansion"
+      ],
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/traditional-media"
+    },
+    {
+      "name": "?????-??",
+      "route": "/cs/yaowen",
+      "sections": [
+        "????",
+        "????",
+        "????",
+        "???/??",
+        "??",
+        "????/??",
+        "????"
+      ],
+      "fields": [
+        "technology_ai",
+        "healthcare",
+        "macro_finance_trade",
+        "consumption_services"
+      ],
+      "source_type": "rsshub_media",
+      "priority": "high",
+      "tiers": [
+        "core_daily",
+        "sector_expansion"
+      ],
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/traditional-media"
+    },
+    {
+      "name": "?????-??",
+      "route": "/cnstock/yaowen",
+      "sections": [
+        "????",
+        "????",
+        "????",
+        "???/??",
+        "??",
+        "????/??",
+        "????"
+      ],
+      "fields": [
+        "technology_ai",
+        "healthcare",
+        "macro_finance_trade",
+        "consumption_services"
+      ],
+      "source_type": "rsshub_media",
+      "priority": "high",
+      "tiers": [
+        "core_daily",
+        "sector_expansion"
+      ],
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/traditional-media"
+    },
+    {
+      "name": "?????-??",
+      "route": "/eeo/news",
+      "sections": [
+        "????",
+        "???/??",
+        "??",
+        "????/??",
+        "????"
+      ],
+      "fields": [
+        "macro_finance_trade",
+        "consumption_services"
+      ],
+      "source_type": "rsshub_media",
+      "priority": "medium",
+      "tiers": [
+        "sector_expansion"
+      ],
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/traditional-media"
+    },
+    {
+      "name": "??-??",
+      "route": "/thepaper/channel/25950",
+      "sections": [
+        "????",
+        "???/??",
+        "??",
+        "????/??",
+        "????"
+      ],
+      "fields": [
+        "macro_finance_trade",
+        "consumption_services"
+      ],
+      "source_type": "rsshub_media_official_like",
+      "priority": "low",
+      "tiers": [
+        "sector_expansion"
+      ],
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/traditional-media"
+    },
+    {
+      "name": "??-??",
+      "route": "/thepaper/channel/26916",
+      "sections": [
+        "????",
+        "????"
+      ],
+      "fields": [
+        "technology_ai"
+      ],
+      "source_type": "rsshub_media_official_like",
+      "priority": "low",
+      "tiers": [
+        "sector_expansion"
+      ],
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/traditional-media"
+    },
+    {
+      "name": "??LatePost",
+      "route": "/latepost",
+      "sections": [
+        "????",
+        "????",
+        "???/??",
+        "??"
+      ],
+      "fields": [
+        "technology_ai",
+        "consumption_services",
+        "macro_finance_trade"
+      ],
+      "source_type": "rsshub_public_account_adjacent",
+      "priority": "high",
+      "tiers": [
+        "core_daily",
+        "wechat_related",
+        "sector_expansion"
+      ],
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/new-media"
+    },
+    {
+      "name": "????",
+      "route": "/jiqizhixin",
+      "sections": [
+        "????",
+        "????"
+      ],
+      "fields": [
+        "technology_ai"
+      ],
+      "source_type": "rsshub_public_account_adjacent",
+      "priority": "high",
+      "tiers": [
+        "core_daily",
+        "wechat_related",
+        "sector_expansion"
+      ],
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/new-media"
+    },
+    {
+      "name": "???",
+      "route": "/qbitai",
+      "sections": [
+        "????",
+        "????"
+      ],
+      "fields": [
+        "technology_ai"
+      ],
+      "source_type": "rsshub_public_account_adjacent",
+      "priority": "high",
+      "tiers": [
+        "core_daily",
+        "wechat_related",
+        "sector_expansion"
+      ],
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/new-media"
+    },
+    {
+      "name": "???",
+      "route": "/vbdata/news",
+      "sections": [
+        "????",
+        "??"
+      ],
+      "fields": [
+        "healthcare",
+        "macro_finance_trade"
+      ],
+      "source_type": "rsshub_public_account_adjacent",
+      "priority": "high",
+      "tiers": [
+        "core_daily",
+        "wechat_related",
+        "sector_expansion"
+      ],
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/new-media"
+    },
+    {
+      "name": "???-????",
+      "route": "/qianzhan/analyst/column/all",
+      "sections": [
+        "????",
+        "????",
+        "????",
+        "???/??",
+        "??",
+        "????/??",
+        "????"
+      ],
+      "fields": [
+        "technology_ai",
+        "healthcare",
+        "macro_finance_trade",
+        "consumption_services"
+      ],
+      "source_type": "rsshub_industry_research",
+      "priority": "medium",
+      "tiers": [
+        "sector_expansion",
+        "topic_backfill"
+      ],
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/finance"
+    },
+    {
+      "name": "???-???????",
+      "route": "/sse/star/list",
+      "sections": [
+        "????",
+        "??"
+      ],
+      "fields": [
+        "technology_ai",
+        "macro_finance_trade"
+      ],
+      "source_type": "rsshub_exchange",
+      "priority": "medium",
+      "tiers": [
+        "topic_backfill",
+        "sector_expansion"
+      ],
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/finance"
+    },
+    {
+      "name": "???-??",
+      "route": "/szse/announcements",
+      "sections": [
+        "????",
+        "????",
+        "????",
+        "???/??",
+        "??",
+        "????"
+      ],
+      "fields": [
+        "technology_ai",
+        "healthcare",
+        "macro_finance_trade",
+        "consumption_services"
+      ],
+      "source_type": "rsshub_exchange",
+      "priority": "low",
+      "tiers": [
+        "topic_backfill"
+      ],
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/finance"
+    },
+    {
+      "name": "??????-????",
+      "route": "/pbc/goutongjiaoliu/113456/113469/index",
+      "sections": [
+        "????/??",
+        "????"
+      ],
+      "fields": [
+        "macro_finance_trade"
+      ],
+      "source_type": "rsshub_official",
+      "priority": "high",
+      "tiers": [
+        "core_daily",
+        "sector_expansion"
+      ],
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/finance"
+    },
+    {
+      "name": "???????-??",
+      "route": "/safe/news",
+      "sections": [
+        "????/??",
+        "????"
+      ],
+      "fields": [
+        "macro_finance_trade"
+      ],
+      "source_type": "rsshub_official",
+      "priority": "medium",
+      "tiers": [
+        "sector_expansion"
+      ],
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/finance"
+    },
+    {
+      "name": "?????",
+      "route": "/tencent/research/report",
+      "sections": [
+        "????",
+        "????",
+        "???/??",
+        "??"
+      ],
+      "fields": [
+        "technology_ai",
+        "consumption_services"
+      ],
+      "source_type": "rsshub_thinktank_company",
+      "priority": "medium",
+      "tiers": [
+        "sector_expansion",
+        "global_reference"
+      ],
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/new-media"
+    },
+    {
+      "name": "?????",
+      "route": "/aliresearch/report",
+      "sections": [
+        "????",
+        "????",
+        "???/??",
+        "??"
+      ],
+      "fields": [
+        "technology_ai",
+        "consumption_services"
+      ],
+      "source_type": "rsshub_thinktank_company",
+      "priority": "medium",
+      "tiers": [
+        "sector_expansion",
+        "global_reference"
+      ],
+      "enabled": true,
+      "docs": "https://docs.rsshub.app/routes/new-media"
+    }
+  ],
+  "selection_presets": {
+    "core_daily": "Fast daily scan; high-signal China market and policy-relevant routes.",
+    "sector_expansion": "Use when a section is thin or source diversity is weak.",
+    "topic_backfill": "Use for narrow themes such as AI, robotics, innovative drugs, FX, trade, employment, consumption.",
+    "wechat_related": "Use as public-account-adjacent discovery; still trace to original sources before final selection.",
+    "global_reference": "Use for international comparison, outside views, institutions, and research/consulting perspectives."
+  }
+}

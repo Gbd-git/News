@@ -1,0 +1,8 @@
+interface:
+  display_name: "News Brief Workflow"
+  short_description: "Build fast Chinese policy news briefs."
+  brand_color: "#4B5563"
+  default_prompt: "Use $news-brief-workflow to run today's Chinese policy news brief with the fast daily workflow."
+
+policy:
+  allow_implicit_invocation: true
