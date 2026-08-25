@@ -29,6 +29,20 @@ def task_from_gap(gap):
             "query": " OR ".join(f'"{clean(title)}"' for title in titles[:3]),
             "goal": "Find named experts, institutions, chief economists, associations, reports, or executives commenting on these topics.",
         }
+    if gap.get("type") == "major_event_gap":
+        return {
+            "type": "major_event_gap",
+            "priority": "high",
+            "query": gap.get("suggested_query", ""),
+            "goal": "Find fresh national, international, macro, regulatory, or industry-wide events; avoid routine local activities and single-point notices.",
+        }
+    if gap.get("type") == "authority_viewpoint_gap":
+        return {
+            "type": "authority_viewpoint_gap",
+            "priority": "high",
+            "query": gap.get("suggested_query", ""),
+            "goal": "Find dated, event-relevant viewpoints from authoritative domestic/international institutions or clearly affiliated subject experts.",
+        }
     if gap.get("type") == "rss_heavy_shortlist":
         return {
             "type": "source_replacement",
@@ -54,8 +68,8 @@ def tasks_from_leads(scored, limit):
                 "priority": "medium",
                 "source": item.get("source", ""),
                 "section": item.get("assigned_section") or (item.get("normalized_sections") or [""])[0],
-                "query": f'"{title}" 观点 认为 表示 报告 专家 机构 原始来源',
-                "goal": "Use this lead only after finding a stronger source, a named viewpoint, or an original report.",
+                "query": f'"{title}" 全国性 OR 国际性影响 最新观点 权威机构 OR 专家 OR 原始报告',
+                "goal": "Use this lead only after establishing wider significance and finding a recent authoritative viewpoint, stronger source, or original report.",
                 "lead_reasons": reasons,
                 "lead_url": item.get("url", ""),
             }

@@ -1,8 +1,8 @@
 interface:
-  display_name: "News Brief Workflow"
-  short_description: "Build fast Chinese policy news briefs."
+  display_name: "精炼新闻简报"
+  short_description: "生成经核源、150—180字的中文每日新闻简报"
   brand_color: "#4B5563"
-  default_prompt: "Use $news-brief-workflow to run today's Chinese policy news brief with the fast daily workflow."
+  default_prompt: "Use $news-brief-workflow to produce today's 20-item Chinese news brief with precise attribution and 150–180-character bodies."
 
 policy:
   allow_implicit_invocation: true

@@ -8,6 +8,7 @@ from zipfile import ZipFile
 
 
 SCRIPT_DIR = Path(__file__).resolve().parent
+MIN_NEWS_ITEMS = 20
 
 
 def run_step(label, command):
@@ -52,12 +53,15 @@ def check_docx(path, expected_items=None):
     with ZipFile(docx_path) as archive:
         document_xml = archive.read("word/document.xml").decode("utf-8", errors="replace")
     hyperlink_count = document_xml.count("<w:hyperlink")
+    viewpoint_label_count = sum(text.count("观点/判断：") for text in texts)
 
     errors = []
     if expected_items is not None and len(numbered) != expected_items:
         errors.append(f"numbered_items {len(numbered)} != expected_items {expected_items}")
     if expected_items is not None and hyperlink_count < expected_items:
         errors.append(f"hyperlinks {hyperlink_count} < expected_items {expected_items}")
+    if expected_items is not None and viewpoint_label_count != expected_items:
+        errors.append(f"viewpoint_labels {viewpoint_label_count} != expected_items {expected_items}")
     if has_source_list:
         errors.append("unexpected source list found")
 
@@ -66,6 +70,7 @@ def check_docx(path, expected_items=None):
     print(f"paragraphs={len(texts)}")
     print(f"numbered_items={len(numbered)}")
     print(f"hyperlinks={hyperlink_count}")
+    print(f"viewpoint_labels={viewpoint_label_count}")
     print(f"has_source_list={has_source_list}")
     if numbered:
         print(f"first_item={numbered[0]}")
@@ -80,10 +85,12 @@ def main():
     parser.add_argument("items_json")
     parser.add_argument("--docx")
     parser.add_argument("--min-items", type=int, default=20)
-    parser.add_argument("--min-body-chars", type=int, default=250)
+    parser.add_argument("--min-body-chars", type=int, default=150)
+    parser.add_argument("--max-body-chars", type=int, default=180)
     parser.add_argument("--max-source-share", type=float, default=0.15)
     parser.add_argument("--strict-body-warnings", action="store_true")
     args = parser.parse_args()
+    args.min_items = max(MIN_NEWS_ITEMS, args.min_items)
 
     data = json.loads(Path(args.items_json).read_text(encoding="utf-8"))
     expected_items = len(data.get("items", []))
@@ -99,6 +106,8 @@ def main():
             str(args.min_items),
             "--min-body-chars",
             str(args.min_body_chars),
+            "--max-body-chars",
+            str(args.max_body_chars),
             *("--strict-warnings".split() if args.strict_body_warnings else []),
         ],
     )

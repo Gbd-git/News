@@ -1,21 +1,22 @@
 {
   "brief_date": "YYYY-MM-DD",
-  "title": "新闻项目简报",
-  "subtitle": "YYYY年M月D日｜科技创新、医疗卫生与经济民生重点动态",
+  "title": "每日信息动态",
+  "subtitle": "YYYY年M月D日｜科技创新、医疗卫生与经济政策重点动态",
   "date_window": ["YYYY-MM-DD"],
   "sections": ["科技创新", "医疗卫生", "数字经济", "服务业/消费", "就业", "货币金融/投资", "外资外贸"],
   "items": [
     {
-      "title": "一句话标题",
+      "title": "包含问题、判断、机制或即时含义的一句话标题",
       "field": "科技创新",
       "section": "科技创新",
-      "source": "来源机构，YYYY-MM-DD，《报道或文件名称》",
+      "writing_mode": "problem",
+      "source": "来源主体（YYYY-MM-DD），《与正文议题直接对应的标题或分项议题》",
       "source_date": "YYYY-MM-DD",
       "url": "https://example.com/source",
-      "viewpoint_person": "某人姓名，可为空",
-      "viewpoint_org": "某机构，可为空",
-      "viewpoint": "某人/机构对某事的评价或判断，可为空但不推荐",
-      "body": "【某机构/某人认为或显示】事实、问题、原因或对策精华。每条约300字，突出新信息和判断。"
+      "viewpoint_person": "仅填写姓名；无命名专家时留空",
+      "viewpoint_org": "填写专家单位，与姓名组合为单位+姓名；机构正式观点只填单位",
+      "viewpoint": "同一专家或机构的一个核心观点，不含第二位观点主体",
+      "body": "去除空白后严格控制在150—180字。问题类写问题、原因和同一主体的具体建议；经验类写做法、效果及复制推广条件；时效数据类直接写事实、关键数字与即时含义。"
     }
   ]
 }

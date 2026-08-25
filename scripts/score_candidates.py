@@ -29,6 +29,24 @@ VALUABLE_SOURCE_NAMES = [
     "财联社", "Reuters", "Bloomberg", "FT", "WSJ", "RAND", "PIIE", "NIFD", "国家金融与发展实验室",
 ]
 
+AUTHORITATIVE_SOURCE_NAMES = [
+    "国务院", "国家发展改革委", "国家统计局", "中国人民银行", "财政部", "商务部", "工业和信息化部",
+    "国家卫生健康委", "国家金融监督管理总局", "中国证监会", "中国科学院", "中国社会科学院",
+    "IMF", "World Bank", "世界银行", "OECD", "WTO", "WHO", "ILO", "联合国", "NBER",
+    "Brookings", "PIIE", "RAND", "CSIS", "CSET", "国家金融与发展实验室",
+]
+MAJOR_EVENT_MARKERS = [
+    "国务院", "中央", "全国", "国家级", "多部门", "央行", "全球", "国际", "跨境", "主要经济体",
+    "全行业", "产业链", "供应链", "宏观", "白皮书", "年度报告", "季度报告", "监管新规", "重大政策",
+]
+LOCAL_SMALL_EVENT_MARKERS = [
+    "举办", "召开", "开幕", "闭幕", "签约", "推介会", "招聘会", "交流会", "座谈会", "启动仪式",
+    "项目开工", "项目落地", "调研行", "表彰", "获奖", "揭牌",
+]
+WIDER_SIGNIFICANCE_MARKERS = [
+    "全国首", "国内首", "首个", "试点", "示范", "可复制", "推广", "行业影响", "结构性", "全国范围",
+]
+
 SEARCH_SOURCE_HINTS = {
     "科技创新": "机器之心 OR 量子位 OR 晚点 OR InfoQ OR Reuters",
     "医疗卫生": "健康界 OR 动脉网 OR 医药魔方 OR 证券时报 OR 医学界",
@@ -126,6 +144,33 @@ def source_role(source, source_type):
     return "neutral_discovery"
 
 
+def major_event_signal(item):
+    text = text_blob(item)
+    source_type = clean_text(item.get("source_type", ""))
+    return any(marker in text for marker in MAJOR_EVENT_MARKERS) or any(
+        marker in source_type for marker in ["global", "international", "national", "central"]
+    )
+
+
+def local_small_event_signal(item):
+    text = text_blob(item)
+    has_local_scope = bool(re.search(r"(?:省|市|县|区|镇|街道|园区)", text))
+    routine_local_action = any(marker in text for marker in LOCAL_SMALL_EVENT_MARKERS)
+    wider_significance = major_event_signal(item) or any(marker in text for marker in WIDER_SIGNIFICANCE_MARKERS)
+    return has_local_scope and routine_local_action and not wider_significance
+
+
+def authoritative_viewpoint_signal(item):
+    text = text_blob(item)
+    source = clean_text(item.get("source", ""))
+    source_type = clean_text(item.get("source_type", ""))
+    has_viewpoint = bool(clean_text(item.get("viewpoint", ""))) or any(marker in text for marker in VIEWPOINT_MARKERS)
+    authoritative = any(name in text or name in source for name in AUTHORITATIVE_SOURCE_NAMES) or any(
+        marker in source_type for marker in ["official", "thinktank", "research", "global", "international", "university", "association"]
+    )
+    return has_viewpoint and authoritative
+
+
 def admission_layer(item, score, reasons):
     text = text_blob(item)
     source = item.get("source", "")
@@ -143,6 +188,8 @@ def admission_layer(item, score, reasons):
         return "rejected", ["missing_title_or_url"]
     if not has_body:
         return "lead", ["thin_content_needs_manual_check"]
+    if "local_small_event_signal" in reasons:
+        return "lead", ["local_small_event_needs_wider_significance"]
     if role == "low_weight_discovery" and not has_viewpoint:
         return "lead", ["low_weight_source_needs_replacement_or_viewpoint"]
     if not has_signal:
@@ -183,6 +230,13 @@ def score_item(item, source_counts, brief_date, date_window):
         score += 5
         reasons.append("thin_section_help")
 
+    if major_event_signal(item):
+        score += 14
+        reasons.append("major_event_signal")
+    if local_small_event_signal(item):
+        score -= 18
+        reasons.append("local_small_event_signal")
+
     quality_score, quality_reason = source_quality(source, source_type)
     score += quality_score
     reasons.append(quality_reason)
@@ -190,6 +244,9 @@ def score_item(item, source_counts, brief_date, date_window):
     if any(marker in text for marker in VIEWPOINT_MARKERS):
         score += 10
         reasons.append("viewpoint_signal")
+    if authoritative_viewpoint_signal(item):
+        score += 10
+        reasons.append("authoritative_viewpoint_signal")
     if any(marker in text for marker in DATA_MARKERS):
         score += 8
         reasons.append("data_signal")
@@ -339,6 +396,32 @@ def build_gaps(selected, scored, raw_items, target_count, per_section, max_per_s
                 "count": len(missing_viewpoint),
                 "sample_titles": [item.get("title", "") for item in missing_viewpoint[:5]],
                 "suggested_action": "For these topics, run targeted searches for named experts, institutions, chief economists, industry associations, reports, or company executives before drafting.",
+            }
+        )
+
+    major_count = sum("major_event_signal" in item.get("score_reasons", []) for item in selected)
+    major_target = int(len(selected) * 0.7 + 0.999) if selected else 0
+    if selected and major_count < major_target:
+        gaps.append(
+            {
+                "type": "major_event_gap",
+                "count": major_count,
+                "target": major_target,
+                "suggested_query": f"{' OR '.join(sorted(date_window))} 全国 OR 全球 重大政策 OR 宏观数据 OR 行业影响 报告",
+                "suggested_action": "Replace ordinary local or narrow items with national, international, or industry-wide events.",
+            }
+        )
+
+    authority_count = sum("authoritative_viewpoint_signal" in item.get("score_reasons", []) for item in selected)
+    authority_target = int(len(selected) * 0.5 + 0.999) if selected else 0
+    if selected and authority_count < authority_target:
+        gaps.append(
+            {
+                "type": "authority_viewpoint_gap",
+                "count": authority_count,
+                "target": authority_target,
+                "suggested_query": f"{' OR '.join(sorted(date_window))} 最新观点 报告 IMF OR 世界银行 OR OECD OR 国务院 OR 央行 OR 国家统计局 OR 智库",
+                "suggested_action": "Add current-window, attributable viewpoints from authoritative domestic or international institutions and relevant experts.",
             }
         )
 
